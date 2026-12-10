@@ -39,7 +39,7 @@ export default function VoiceCall({roomId,roomName,uid,username,onLeave}:Props){
    pc.onicecandidate=e=>{if(e.candidate)void send({from:uid,to:peerId,kind:"ice",candidate:e.candidate.toJSON()});};
    pc.ontrack=e=>{
     const stream=e.streams[0];let audio=audioEls.current.get(peerId);
-    if(!audio){audio=document.createElement("audio");audio.autoplay=true;audio.playsInline=true;audio.style.display="none";document.body.appendChild(audio);audioEls.current.set(peerId,audio);}
+    if(!audio){audio=document.createElement("audio");audio.autoplay=true;audio.style.display="none";document.body.appendChild(audio);audioEls.current.set(peerId,audio);}
     audio.srcObject=stream;void audio.play().catch(()=>setStatus("Klik layar sekali untuk mengaktifkan audio browser."));
     addAnalyzer(peerId,stream);
    };
